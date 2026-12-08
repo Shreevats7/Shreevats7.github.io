@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shreevats V Muchalambi | Portfolio Blog</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-alt: #263348;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #14b8a6;
+      --accent-hover: #2dd4bf;
+      --border: #334155;
+      --max-width: 1020px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    a:hover {
+      color: var(--accent-hover);
+    }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--text);
+      letter-spacing: 0.3px;
+    }
+
+    .brand span {
+      color: var(--accent);
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: var(--muted);
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    nav a:hover {
+      color: var(--text);
+    }
+
+    /* Layout */
+    main {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 1.5rem 4rem;
+    }
+
+    section {
+      padding: 4rem 0 1.5rem;
+    }
+
+    h1, h2, h3 {
+      line-height: 1.25;
+    }
+
+    .section-label {
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      margin-bottom: 0.4rem;
+    }
+
+    h2 {
+      font-size: 1.85rem;
+      margin-bottom: 1.5rem;
+    }
+
+    /* Hero */
+    .hero {
+      padding-top: 4.5rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(20, 184, 166, 0.14);
+      color: var(--accent);
+      border: 1px solid rgba(20, 184, 166, 0.35);
+      padding: 0.3rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4.5vw, 3rem);
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-sub {
+      color: var(--muted);
+      font-size: 1.1rem;
+      max-width: 720px;
+      margin-bottom: 1.75rem;
+    }
+
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.5rem;
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 2rem;
+    }
+
+    .meta-strip strong {
+      color: var(--text);
+    }
+
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.7rem 1.35rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #042f2e;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      color: #042f2e;
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* About & Journey */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 0.6rem;
+      color: var(--text);
+    }
+
+    .card p {
+      color: var(--muted);
+    }
+
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1.1rem;
+      margin-top: 1.25rem;
+    }
+
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--accent);
+      border-radius: 10px;
+      padding: 1.25rem;
+    }
+
+    .step-num {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 0.35rem;
+    }
+
+    .step-card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .step-card p {
+      font-size: 0.93rem;
+      color: var(--muted);
+    }
+
+    /* Projects */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+    }
+
+    .project-tag {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 0.45rem;
+    }
+
+    .project-card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .project-card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .project-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    /* Skills */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.1rem;
+    }
+
+    .skill-group {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.3rem;
+    }
+
+    .skill-group h3 {
+      font-size: 1rem;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+    }
+
+    .pill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .pill {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.3rem 0.7rem;
+      border-radius: 6px;
+      font-size: 0.88rem;
+    }
+
+    /* Contact */
+    .contact-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .contact-box p {
+      color: var(--muted);
+      max-width: 540px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 2rem 1.5rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <a href="#home" class="brand">Shreevats<span>.dev</span></a>
+      <nav>
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#journey">Journey</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section id="home" class="hero">
+      <span class="badge">Portfolio Building – B25CS0311 | Academic Year 2026–27</span>
+      <h1>Shreevats V Muchalambi</h1>
+      <p class="hero-sub">
+        Third-semester Computer Science and Engineering student at REVA University, building strong foundations in programming, version control, collaborative workflows, and consistent problem-solving.
+      </p>
+      <div class="meta-strip">
+        <span><strong>SRN:</strong> R26EF835</span>
+        <span><strong>Course:</strong> B.Tech – CSE</span>
+        <span><strong>Semester &amp; Section:</strong> 3rd Sem, Section E</span>
+        <span><strong>University:</strong> REVA University</span>
+      </div>
+      <div class="cta-group">
+        <a href="#projects" class="btn btn-primary">Explore My Projects</a>
+        <a href="https://github.com/Shreevats7" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">GitHub Profile</a>
+        <a href="https://leetcode.com/u/Shreevats_p/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">LeetCode Profile</a>
+      </div>
+    </section>
+
+    <!-- ABOUT & CAREER OBJECTIVE -->
+    <section id="about">
+      <div class="section-label">Introduction &amp; Goal</div>
+      <h2>About Me</h2>
+      <div class="about-grid">
+        <div class="card">
+          <h3>Who I Am</h3>
+          <p>
+            I am Shreevats V Muchalambi, a third-semester Computer Science and Engineering student (Section E) at REVA University. I am passionate about technology, programming, and software development, and I continuously work on strengthening my technical knowledge, logical thinking, and problem-solving abilities through hands-on coursework and regular coding practice.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Career Objective</h3>
+          <p>
+            My career objective is to become a skilled Software Engineer. I aim to deepen my programming fundamentals, build practical software projects, and gain real-world development experience so I can contribute meaningfully to software engineering teams.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEARNING JOURNEY -->
+    <section id="journey">
+      <div class="section-label">Activities 1 – 4</div>
+      <h2>My Learning Journey</h2>
+      <div class="timeline">
+        <div class="step-card">
+          <div class="step-num">Activity 01</div>
+          <h3>Development Environment Setup</h3>
+          <p>
+            Configured Visual Studio Code and prepared the essential local tools needed to write, run, and organize code smoothly.
+          </p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">Activity 02</div>
+          <h3>Git &amp; GitHub Setup</h3>
+          <p>
+            Learned version control fundamentals—creating repositories, tracking commits, and maintaining programming files online on GitHub.
+          </p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">Activity 03</div>
+          <h3>GitLens &amp; Live Share Collaboration</h3>
+          <p>
+            Practiced pair programming with a partner using GitLens and Live Share to share code in real time and inspect project changes together.
+          </p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">Activity 04</div>
+          <h3>LeetCode Practice Repository</h3>
+          <p>
+            Created a dedicated <code>leetcode-solutions</code> repository alongside my LeetCode profile to document solutions and build regular problem-solving discipline.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+      <div class="section-label">GitHub &amp; Coding Artifacts</div>
+      <h2>Projects &amp; Repositories</h2>
+      <div class="projects-grid">
+        <article class="project-card">
+          <div>
+            <div class="project-tag">Activity 1 &amp; 2 • GitHub Setup</div>
+            <h3>Hello World Repository</h3>
+            <p>
+              My initial GitHub repository marking my environment setup, first version-controlled files, and early workflow practice.
+            </p>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/Shreevats7/hello-world" target="_blank" rel="noopener noreferrer">View Repository &rarr;</a>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div>
+            <div class="project-tag">Activity 4 • Problem Solving</div>
+            <h3>LeetCode Solutions</h3>
+            <p>
+              A structured repository of my coding solutions that complements my active LeetCode profile to track steady progress in algorithms and logic.
+            </p>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/Shreevats7/leetcode-solutions" target="_blank" rel="noopener noreferrer">GitHub Repo &rarr;</a>
+            <a href="https://leetcode.com/u/Shreevats_p/" target="_blank" rel="noopener noreferrer">LeetCode Profile &rarr;</a>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div>
+            <div class="project-tag">Activity 12 • Web Portfolio</div>
+            <h3>Personal Portfolio Blog</h3>
+            <p>
+              This live portfolio blog published on GitHub Pages, showcasing my coursework journey, collaboration activities, and technical skills.
+            </p>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/Shreevats7/Shreevats7.github.io" target="_blank" rel="noopener noreferrer">Source Repo &rarr;</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <div class="section-label">Technical Toolkit</div>
+      <h2>Skills</h2>
+      <div class="skills-grid">
+        <div class="skill-group">
+          <h3>Programming Languages</h3>
+          <div class="pill-list">
+            <span class="pill">C</span>
+            <span class="pill">C++</span>
+            <span class="pill">Java</span>
+            <span class="pill">Python</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <h3>Web Technologies</h3>
+          <div class="pill-list">
+            <span class="pill">HTML</span>
+            <span class="pill">CSS</span>
+            <span class="pill">JavaScript</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <h3>Tools &amp; Version Control</h3>
+          <div class="pill-list">
+            <span class="pill">Visual Studio Code</span>
+            <span class="pill">Git</span>
+            <span class="pill">GitHub</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <h3>Collaboration &amp; Practice</h3>
+          <div class="pill-list">
+            <span class="pill">GitLens</span>
+            <span class="pill">Live Share</span>
+            <span class="pill">LeetCode</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="section-label">Connect</div>
+      <h2>Get in Touch</h2>
+      <div class="contact-box">
+        <div>
+          <h3>Shreevats V Muchalambi</h3>
+          <p>
+            B.Tech CSE (3rd Semester, Section E) • REVA University<br />
+            Explore my repositories or follow my daily problem-solving progress below.
+          </p>
+        </div>
+        <div class="cta-group">
+          <a href="https://github.com/Shreevats7" target="_blank" rel="noopener noreferrer" class="btn btn-primary">GitHub (@Shreevats7)</a>
+          <a href="https://leetcode.com/u/Shreevats_p/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">LeetCode (@Shreevats_p)</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Shreevats V Muchalambi (R26EF835) • B.Tech CSE, REVA University</p>
+  </footer>
+
+</body>
+</html>
